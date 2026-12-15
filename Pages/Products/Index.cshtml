@@ -1,0 +1,50 @@
+@page
+@model AgriEnergyConnect.Pages.Products.IndexModel
+@{ ViewData["Title"] = "My Products"; }
+
+<h2>My Products</h2>
+
+@if (Model.Message != null)
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+
+@if (Model.CurrentFarmer == null)
+{
+    <div class="alert alert-warning">No farmer profile is linked to your account yet. Please contact an employee.</div>
+}
+else
+{
+    <p class="text-muted">@Model.CurrentFarmer.FullName &ndash; @Model.CurrentFarmer.FarmName, @Model.CurrentFarmer.Location</p>
+
+    <a asp-page="Create" class="btn btn-primary mb-3">Add new product</a>
+
+    @if (!Model.Products.Any())
+    {
+        <p>You have not added any products yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Production date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Products)
+                    {
+                        <tr>
+                            <td>@p.Name</td>
+                            <td>@p.Category</td>
+                            <td>@p.ProductionDate.ToString("yyyy-MM-dd")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
