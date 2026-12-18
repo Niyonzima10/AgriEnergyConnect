@@ -1,0 +1,40 @@
+@page
+@model AgriEnergyConnect.Pages.Farmers.IndexModel
+@{ ViewData["Title"] = "Farmers"; }
+
+<h2>Farmers</h2>
+
+@if (Model.Message != null)
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+
+<a asp-page="Create" class="btn btn-primary mb-3">Add new farmer</a>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Farm</th>
+                <th>Location</th>
+                <th>Email</th>
+                <th>Products</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in Model.Farmers)
+            {
+                <tr>
+                    <td>@f.FullName</td>
+                    <td>@f.FarmName</td>
+                    <td>@f.Location</td>
+                    <td>@f.Email</td>
+                    <td>@f.Products.Count</td>
+                    <td><a asp-page="Products" asp-route-farmerId="@f.Id">View products</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
