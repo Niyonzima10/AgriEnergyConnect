@@ -13,12 +13,12 @@
         @if (User.IsInRole("Farmer"))
         {
             <a asp-page="/Products/Index" class="btn btn-pink btn-lg me-2 mb-2">View my products</a>
-            <a asp-page="/Products/Create" class="btn btn-outline-light btn-lg mb-2">Add a product</a>
+            <a asp-page="/Products/Create" class="btn btn-pink btn-lg mb-2">Add a product</a>
         }
         else if (User.IsInRole("Employee"))
         {
             <a asp-page="/Farmers/Index" class="btn btn-pink btn-lg me-2 mb-2">Manage farmers</a>
-            <a asp-page="/Farmers/Products" class="btn btn-outline-light btn-lg mb-2">Search products</a>
+            <a asp-page="/Farmers/Products" class="btn btn-pink btn-lg mb-2">Search products</a>
         }
     }
     else
