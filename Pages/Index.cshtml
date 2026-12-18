@@ -1,10 +1,53 @@
-﻿@page
+@page
 @model IndexModel
-@{
-    ViewData["Title"] = "Home page";
-}
+@{ ViewData["Title"] = "Home"; }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero">
+    <h1 class="display-5">Agri-Energy Connect</h1>
+    <p class="lead">Connecting South African farmers with green energy and sustainable farming solutions.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Welcome back, <strong>@User.Identity.Name</strong>.</p>
+
+        @if (User.IsInRole("Farmer"))
+        {
+            <a asp-page="/Products/Index" class="btn btn-pink btn-lg me-2 mb-2">View my products</a>
+            <a asp-page="/Products/Create" class="btn btn-outline-light btn-lg mb-2">Add a product</a>
+        }
+        else if (User.IsInRole("Employee"))
+        {
+            <a asp-page="/Farmers/Index" class="btn btn-pink btn-lg me-2 mb-2">Manage farmers</a>
+            <a asp-page="/Farmers/Products" class="btn btn-outline-light btn-lg mb-2">Search products</a>
+        }
+    }
+    else
+    {
+        <p>Please log in to manage farmer profiles and products.</p>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-pink btn-lg">Log in</a>
+    }
+</div>
+
+<div class="row g-4 text-center">
+    <div class="col-md-4">
+        <div class="card feature-card farming p-3">
+            <div class="feature-icon">🌱</div>
+            <h4 class="mt-2">Sustainable Farming</h4>
+            <p>Share best practices in organic farming, water conservation and soil health.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card energy p-3">
+            <div class="feature-icon">☀️</div>
+            <h4 class="mt-2">Green Energy</h4>
+            <p>Solar irrigation, wind and biogas solutions tailored to agriculture.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card feature-card collab p-3">
+            <div class="feature-icon">🤝</div>
+            <h4 class="mt-2">Collaboration</h4>
+            <p>Farmers and energy experts working together on joint projects.</p>
+        </div>
+    </div>
 </div>

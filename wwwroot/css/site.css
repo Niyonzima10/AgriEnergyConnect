@@ -36,3 +36,77 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Mostly green, with a dash of soft pink */
+.hero {
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 80%, #f48fb1 140%);
+}
+.btn-pink {
+  background-color: #f48fb1;
+  border-color: #f48fb1;
+  color: #1b5e20;
+  font-weight: 600;
+}
+.btn-pink:hover {
+  background-color: #f06292;
+  border-color: #f06292;
+  color: #fff;
+}
+.feature-card.energy { border-top-color: #f48fb1; }
+.feature-card.collab { border-top-color: #66bb6a; }
+
+/* ---------- Agri-Energy Connect theme: green with a dash of soft pink ---------- */
+.navbar {
+  border-bottom: 4px solid #2e7d32 !important;
+}
+.navbar-brand {
+  color: #1b5e20 !important;
+  font-weight: 700;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 80%, #f48fb1 140%);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 6px 18px rgba(27, 94, 32, 0.25);
+}
+.hero h1 {
+  font-weight: 800;
+}
+.hero .lead {
+  color: #e8f5e9;
+}
+
+.btn-pink {
+  background-color: #f48fb1;
+  border-color: #f48fb1;
+  color: #1b5e20;
+  font-weight: 600;
+}
+.btn-pink:hover {
+  background-color: #f06292;
+  border-color: #f06292;
+  color: #fff;
+}
+
+.feature-card {
+  border: 0;
+  border-top: 6px solid #2e7d32;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  transition: transform 0.15s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+.feature-card.farming { border-top-color: #2e7d32; }
+.feature-card.energy  { border-top-color: #f48fb1; }
+.feature-card.collab  { border-top-color: #66bb6a; }
+
+.feature-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
